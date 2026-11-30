@@ -1,7 +1,7 @@
 package exercise;
 
+import java.util.ArrayList;
 import java.util.List;
-
 import model.Post;
 import model.User;
 
@@ -26,7 +26,15 @@ public class Sorting {
          * alphabetical ordering of the string values. You can also convert the string
          * values to other data types, for example, to objects in the java.time package.
          */
-        return posts; // TODO: return a new list with the posts sorted
+        List<Post> sorted = new ArrayList<>();
+        for (Post post : posts) {
+            int index = 0;
+            while (index < sorted.size() && sorted.get(index).publishedAt().compareTo(post.publishedAt()) <= 0) {
+                index++;
+            }
+            sorted.add(index, post);
+        }
+        return sorted;
     }
 
     /**
