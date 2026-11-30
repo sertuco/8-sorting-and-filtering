@@ -1,7 +1,7 @@
 package exercise;
 
+import java.util.ArrayList;
 import java.util.List;
-
 import model.Post;
 import model.User;
 
@@ -15,8 +15,13 @@ public class Filtering {
      * @return a new list of posts that does not contain deleted posts
      */
     public static List<Post> filterOutDeletedPosts(List<Post> posts) {
-        // TODO: Implement filtering logic here.
-        return posts;
+        List<Post> filtered = new ArrayList<>();
+        for (Post post : posts) {
+            if (post.deletedAt() == null) {
+                filtered.add(post);
+            }
+        }
+        return filtered;
     }
 
     /**
@@ -28,6 +33,12 @@ public class Filtering {
      * @return a new list of posts that only contains posts written by the user
      */
     public static List<Post> filterPostsByUser(User user, List<Post> posts) {
-        return posts.subList(0, 10); // TODO: Implement manual filtering logic here.
+        List<Post> filtered = new ArrayList<>();
+        for (Post post : posts) {
+            if (post.userId() == user.id()) {
+                filtered.add(post);
+            }
+        }
+        return filtered;
     }
 }
